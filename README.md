@@ -13,3 +13,6 @@
 
 ## Snake:
 [Python](https://github.com/C-Soldier/Little-Games/tree/main/Snake/Python)
+
+## Pong
+[Godot](https://github.com/C-Soldier/Little-Games/tree/main/Pong/Godot/pong)
