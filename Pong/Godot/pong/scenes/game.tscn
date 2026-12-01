@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://djwewioeynbpj"]
+
+[ext_resource type="PackedScene" uid="uid://bkadht57160lf" path="res://scenes/paddle.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://scenes/ball.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://1sbsmeq48025" path="res://scenes/computer_paddle.tscn" id="3_lnu2h"]
+[ext_resource type="Script" uid="uid://cg3j28dm5xv73" path="res://scripts/add_point.gd" id="4_iywne"]
+[ext_resource type="Script" uid="uid://dvsfrqwipmxhg" path="res://scripts/score.gd" id="4_lbhrr"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yvj08"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_71a0c"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l2lfm"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8o87j"]
+
+[node name="Game" type="Node2D" unique_id=1178344724]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1934947724]
+layer = -30
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=188933616]
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 1156.0
+offset_bottom = 652.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer" unique_id=554511357]
+offset_left = 571.0
+offset_top = -8.0
+offset_right = 581.0
+offset_bottom = 656.0
+
+[node name="Paddle" parent="." unique_id=466710117 instance=ExtResource("1_uwrxv")]
+position = Vector2(80, 319)
+
+[node name="Ball" parent="." unique_id=1304768528 instance=ExtResource("2_yqjtg")]
+position = Vector2(576, 320)
+
+[node name="computerPaddle" parent="." unique_id=952878872 instance=ExtResource("3_lnu2h")]
+position = Vector2(1072, 320)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=102199895]
+
+[node name="AddPoint" type="Area2D" parent="StaticBody2D" unique_id=60568544]
+script = ExtResource("4_iywne")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/AddPoint" unique_id=1841850482]
+position = Vector2(0, 232)
+shape = SubResource("WorldBoundaryShape2D_yvj08")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D/AddPoint" unique_id=1427491489]
+position = Vector2(1153, 336)
+shape = SubResource("WorldBoundaryShape2D_71a0c")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=2052205387]
+position = Vector2(448, 0)
+shape = SubResource("WorldBoundaryShape2D_l2lfm")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=383817740]
+position = Vector2(512, 652)
+shape = SubResource("WorldBoundaryShape2D_8o87j")
+
+[node name="GameManager" type="Node" parent="." unique_id=1879613428]
+unique_name_in_owner = true
+script = ExtResource("4_lbhrr")
+
+[node name="P1_Score" type="Label" parent="GameManager" unique_id=347556424]
+offset_left = 224.0
+offset_top = 24.0
+offset_right = 336.0
+offset_bottom = 199.0
+theme_override_font_sizes/font_size = 128
+text = "0"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="GameManager" unique_id=1625407875]
+offset_left = 808.0
+offset_top = 24.0
+offset_right = 920.0
+offset_bottom = 199.0
+theme_override_font_sizes/font_size = 128
+text = "0"
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1774771420]
+position = Vector2(574, 323)
+
+[connection signal="body_entered" from="StaticBody2D/AddPoint" to="StaticBody2D/AddPoint" method="_on_body_entered"]
+[connection signal="body_entered" from="StaticBody2D/AddPoint" to="StaticBody2D/AddPoint" method="_on_body_entered_2"]
